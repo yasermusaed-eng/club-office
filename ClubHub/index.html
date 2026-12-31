@@ -259,47 +259,50 @@
     }
     .hero-inner {
       position:relative; z-index:2;
-      text-align:start;
-      padding:36px max(16px, env(safe-area-inset-right)) 60px max(16px, env(safe-area-inset-left));
+      text-align:center;
+      padding:32px max(16px, env(safe-area-inset-right)) 60px max(16px, env(safe-area-inset-left));
       width:100%; max-width:1200px; margin-inline:auto;
     }
     .hero-eyebrow {
-      display:inline-flex; align-items:center; gap:10px;
-      font-size:.72rem; letter-spacing:4px; text-transform:uppercase;
-      color:var(--gold); margin-bottom:20px;
+      display:flex; align-items:center; justify-content:center; gap:8px;
+      font-size:clamp(.6rem, 2.3vw, .76rem); letter-spacing:clamp(1.2px, .55vw, 4px);
+      text-transform:uppercase; text-align:center;
+      color:var(--gold); margin:0 auto 14px; max-width:100%;
     }
     .hero-eyebrow::before,.hero-eyebrow::after {
-      content:''; display:block; width:24px; height:1px; background:var(--gold);
+      content:''; display:block; width:clamp(14px, 3vw, 24px); height:1px; background:var(--gold); flex-shrink:0;
     }
     .hero-30 {
-      font-size:clamp(5.5rem,22vw,8rem);
-      font-family:'Playfair Display',serif; font-weight:900; line-height:.85;
-      text-align:center;
+      font-size:clamp(6.8rem, 26vw, 9.2rem);
+      font-family:'Playfair Display',serif; font-weight:900; line-height:1;
+      text-align:center; margin-top:-6px; margin-bottom:8px;
       background:linear-gradient(135deg,var(--gold-dk) 0%,var(--gold-lt) 40%,var(--gold) 65%,var(--gold-dk) 100%);
       -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
       filter:drop-shadow(0 0 30px rgba(160,120,40,.18));
     }
     .hero-years {
-      font-size:.88rem; letter-spacing:4px; text-transform:uppercase;
+      font-size:.82rem; letter-spacing:3px; text-transform:uppercase;
       color:var(--gold-dk); font-weight:500; text-align:center;
-      margin-top:-4px; margin-bottom:16px;
+      margin-top:6px; margin-bottom:18px;
     }
     .hero-title {
-      font-size:1.55rem; font-weight:800; line-height:1.35; margin-bottom:12px;
+      font-size:clamp(.84rem, 3.65vw, 1.35rem); font-weight:800; line-height:1.45; margin-bottom:12px; text-align:center;
     }
+    .hero-line { display:block; }
     .hero-sub {
-      font-size:.97rem; color:var(--muted);
-      line-height:1.85; margin-bottom:32px;
+      font-size:.95rem; color:var(--muted);
+      line-height:1.85; margin:0 auto 32px; max-width:600px; text-align:center; text-wrap:balance;
     }
+    .hero-sub br { display:none; }
     .hero-btns {
-      display:flex; flex-direction:column; gap:12px;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px;
     }
     .btn-primary {
       display:inline-flex; align-items:center; justify-content:center; gap:10px;
       background:linear-gradient(135deg,var(--gold-dk),var(--gold));
       color:var(--black); padding:15px 28px;
       font-size:1rem; font-weight:700; text-decoration:none; letter-spacing:.5px;
-      transition:all .3s; border-radius:50px; width:100%; max-width:300px;
+      transition:all .3s; border-radius:50px; width:min(100%, 300px); max-width:300px; min-height:52px;
     }
     .btn-primary:hover { transform:translateY(-2px); box-shadow:0 12px 36px rgba(160,120,40,.4); }
     .btn-outline {
@@ -307,7 +310,7 @@
       border:1px solid var(--gold); color:var(--gold);
       padding:15px 28px; font-size:1rem; font-weight:600;
       text-decoration:none; transition:all .3s; border-radius:50px;
-      width:100%; max-width:300px;
+      width:min(100%, 300px); max-width:300px; min-height:52px;
     }
     .btn-outline:hover { background:rgba(160,120,40,.08); transform:translateY(-2px); }
     .hero-scroll { display:none; position:absolute; bottom:28px; left:50%; transform:translateX(-50%); z-index:2; align-items:center; gap:8px; cursor:pointer; min-height:44px; padding:8px 14px; background:none; border:none; color:inherit; font:inherit; }
@@ -362,16 +365,20 @@
       align-items:center; justify-content:center; gap:14px;
       position:relative; border-radius:0;
     }
+    .about-box picture {
+      width:100%; height:100%;
+      display:flex; align-items:center; justify-content:center;
+    }
     .about-logo-img { width:85%; height:85%; object-fit:contain; display:block; }
     .about-badge {
       position:absolute; bottom:0; inset-inline-start:0;
-      width:90px; height:90px;
+      width:92px; height:92px;
       background:linear-gradient(135deg,var(--gold-dk),var(--gold));
-      display:flex; flex-direction:column; align-items:center; justify-content:center;
-      color:var(--black); font-weight:900; border-radius:12px;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+      color:var(--black); font-weight:900; border-radius:12px; padding:8px;
     }
-    .about-badge .n { font-size:1.8rem; font-family:'Playfair Display',serif; line-height:1; }
-    .about-badge .t { font-size:.58rem; letter-spacing:2px; text-transform:uppercase; }
+    .about-badge .n { font-size:1.75rem; font-family:'Playfair Display',serif; line-height:1; transform:translateY(-3px); }
+    .about-badge .t { font-size:.62rem; letter-spacing:2px; text-transform:uppercase; line-height:1.1; font-weight:700; }
     .about-chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:28px; }
     .chip {
       display:inline-flex; align-items:center; gap:7px;
@@ -408,12 +415,12 @@
     }
     .svc::before {
       content:attr(data-n);
-      position:absolute; top:-14px; inset-inline-end:16px;
-      font-size:4.5rem; font-family:'Playfair Display',serif; font-weight:900;
-      color:rgba(160,120,40,.05); line-height:1; pointer-events:none; transition:color .3s;
+      position:absolute; top:14px; inset-inline-end:20px;
+      font-size:3.2rem; font-family:'Playfair Display',serif; font-weight:900;
+      color:var(--gold); opacity:.8; line-height:1; pointer-events:none; transition:opacity .3s;
     }
     .svc:hover { background:rgba(160,120,40,.04); }
-    .svc:hover::before { color:rgba(160,120,40,.09); }
+    .svc:hover::before { opacity:1; }
     .svc-icon {
       width:52px; height:52px;
       background:rgba(160,120,40,.1); border:1px solid rgba(160,120,40,.28);
@@ -591,11 +598,12 @@
     ══════════════════════════════ */
     footer {
       background:var(--dark); border-top:1px solid rgba(160,120,40,.18);
-      padding:44px 0 max(24px, env(safe-area-inset-bottom)); position:relative; z-index:2;
+      padding:44px 0 max(88px, calc(76px + env(safe-area-inset-bottom))); position:relative; z-index:2;
     }
-    .footer-grid { display:grid; grid-template-columns:1fr; gap:28px; margin-bottom:32px; }
+    .footer-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px 16px; margin-bottom:32px; }
+    .footer-brand { grid-column:1 / -1; }
     .footer-brand p { font-size:.87rem; color:var(--muted); line-height:1.8; max-width:100%; margin-top:14px; }
-    .footer-brand .logo { margin-bottom:4px; display:inline-flex; align-items:center; min-height:44px; }
+    .footer-brand .logo { color:var(--white); text-decoration:none; font-weight:800; font-size:1.05rem; margin-bottom:4px; display:inline-flex; align-items:center; min-height:44px; }
     .footer-socials { display:flex; gap:10px; margin-top:18px; }
     .f-col h3 { font-size:.92rem; font-weight:700; color:var(--gold); margin-bottom:14px; }
     .f-col ul { list-style:none; display:flex; flex-direction:column; gap:0; }
@@ -620,6 +628,11 @@
     :root.dark .hero-years, body.dark .hero-years { color:#ffffff; }
     :root.dark .chip, body.dark .chip { color:#ffffff; }
     :root.dark .chip i, body.dark .chip i { color:var(--gold-dk); }
+    :root.dark .about-text p, body.dark .about-text p,
+    :root.dark .test-text, body.dark .test-text { color:rgba(240,236,228,.82); }
+    :root.dark .fg input::placeholder, body.dark .fg input::placeholder,
+    :root.dark .fg textarea::placeholder, body.dark .fg textarea::placeholder { color:rgba(240,236,228,.48); }
+    :root.dark .footer-bottom, body.dark .footer-bottom { border-top-color:rgba(160,120,40,.18); }
 
     /* ══════════════════════════════
        ENGLISH / LTR MODE
@@ -637,12 +650,6 @@
       .ring { animation:none; }
       .reveal, .reveal-left, .reveal-right, .reveal-scale { opacity:1; transform:none; transition:none; }
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .ring1, .ring2, .ring3 { animation: none; }
-      .reveal, .reveal-left, .reveal-right, .reveal-scale { opacity: 1; transform: none; transition: none; }
-    }
     @media (max-height: 500px) {
       .hero-inner { padding-top: 24px; padding-bottom: 32px; }
     }
@@ -653,16 +660,17 @@
     @media(min-width:640px){
       .hero-inner { padding:60px max(16px, env(safe-area-inset-right)) 80px max(16px, env(safe-area-inset-left)); }
       .about-badge { bottom:-18px; inset-inline-start:-18px; }
-      .hero-30 { font-size:clamp(6rem,18vw,9rem); }
-      .hero-title { font-size:1.8rem; }
-      .hero-btns { flex-direction:row; flex-wrap:wrap; }
-      .btn-primary, .btn-outline { width:auto; max-width:none; }
+      .hero-30 { font-size:clamp(7.5rem,20vw,10.5rem); }
+      .hero-title { font-size:clamp(1.3rem, 2.7vw, 1.85rem); }
+      .hero-sub br { display:inline; }
+      .hero-btns { flex-direction:row; flex-wrap:wrap; justify-content:center; align-items:center; }
+      .btn-primary, .btn-outline { width:auto; max-width:none; min-width:225px; }
       .services-grid { grid-template-columns:1fr 1fr; }
       .lang-grid { grid-template-columns:repeat(3,1fr); }
       .test-grid { grid-template-columns:1fr; max-width:560px; margin:0 auto; }
       .form-row { grid-template-columns:1fr 1fr; }
       .sec-title { font-size:2.1rem; }
-      .footer-grid { grid-template-columns:1fr 1fr; }
+      .footer-grid { grid-template-columns:1fr 1fr; gap:28px; }
       .footer-bottom { flex-direction:row; justify-content:space-between; text-align:start; }
     }
 
@@ -672,12 +680,12 @@
     @media(min-width:1024px){
       nav { padding-top:max(18px, env(safe-area-inset-top)); padding-bottom:18px; }
       .logo-img { width:68px; height:68px; }
-      .hero-inner { padding:130px 16px 110px; max-width:860px; margin-inline:auto; }
-      .hero-30 { font-size:clamp(8rem,12vw,13rem); }
-      .hero-years { font-size:1.2rem; letter-spacing:6px; }
-      .hero-title { font-size:clamp(1.8rem,3vw,2.8rem); }
+      .hero-inner { padding:115px 16px 110px; max-width:960px; margin-inline:auto; }
+      .hero-30 { font-size:clamp(9rem,13vw,14rem); }
+      .hero-years { font-size:1.15rem; letter-spacing:5px; }
+      .hero-title { font-size:clamp(1.75rem, 2.4vw, 2.35rem); }
       .hero-sub { font-size:1.05rem; }
-      .hero-btns { flex-direction:row; }
+      .hero-btns { flex-direction:row; justify-content:center; align-items:center; }
       .hero-scroll { display:flex; }
       .ring1 { width:700px; height:700px; }
       .ring2 { width:520px; height:520px; }
@@ -690,8 +698,9 @@
       #testimonials, #contact { padding:110px 0; }
       .about-grid { grid-template-columns:1fr 1fr; gap:72px; }
       .about-visual { max-width:100%; margin:0; }
-      .about-badge { width:110px; height:110px; bottom:-20px; inset-inline-start:-20px; }
-      .about-badge .n { font-size:2.2rem; }
+      .about-badge { width:112px; height:112px; bottom:-20px; inset-inline-start:-20px; gap:8px; }
+      .about-badge .n { font-size:2.1rem; transform:translateY(-3px); }
+      .about-badge .t { font-size:.68rem; }
       .services-grid { grid-template-columns:repeat(3,1fr); }
       .lang-grid { grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); }
       .why-grid { grid-template-columns:1fr 1fr; gap:60px; }
@@ -705,6 +714,7 @@
       .test-grid { grid-template-columns:repeat(3,1fr); max-width:none; }
       .contact-wrap { grid-template-columns:1fr 1.4fr; gap:64px; }
       .footer-grid { grid-template-columns:1.8fr 1fr 1fr; gap:48px; }
+      .footer-brand { grid-column:auto; }
       .sec-title { font-size:clamp(2rem,3vw,2.8rem); }
     }</style>
 </head>
@@ -767,8 +777,8 @@
     <div class="hero-30">30</div>
     <div class="hero-years">عاماً من التميّز في الترجمة</div>
     <h1 class="hero-title">
-      الترجمة المعتمدة بدقة واحترافية<br />
-      <span class="gold">من الأحساء إلى كافة أرجاء المملكة</span>
+      <span class="hero-line">الترجمة المعتمدة بدقة واحترافية</span>
+      <span class="gold hero-line">من الأحساء إلى كافة أرجاء المملكة</span>
     </h1>
     <p class="hero-sub">
       نقدم خدمات الترجمة المعتمدة لأكثر من 30 عاماً في محافظة الأحساء،<br />
@@ -1270,7 +1280,7 @@
 
     </div>
     <div class="footer-bottom">
-      <span>© 2024 مكتب المغلوث للترجمة المعتمدة · جميع الحقوق محفوظة</span>
+      <span>© 2027 مكتب المغلوث للترجمة المعتمدة · جميع الحقوق محفوظة</span>
       <span>الأحساء · <span class="gold">30+ عاماً من التميّز</span></span>
     </div>
   </div>
@@ -1498,8 +1508,8 @@ function applyEn(){
   // hero
   const hs = document.querySelector('.hero-eyebrow span'); if(hs) hs.textContent = 'Al-Moghlouth Certified Translation Office';
   document.querySelector('.hero-years').textContent = 'Years of Translation Excellence';
-  document.querySelector('.hero-title').innerHTML = 'Certified Translation — Accurate & Professional<br><span class="gold">From Al-Ahsa to All of Saudi Arabia</span>';
-  document.querySelector('.hero-sub').innerHTML = 'Serving clients for over 30 years in Al-Ahsa,<br>with an online service covering all regions of the Kingdom.';
+  document.querySelector('.hero-title').innerHTML = '<span class="hero-line">Certified Translation — Accurate &amp; Professional</span><span class="gold hero-line">From Al-Ahsa to All of Saudi Arabia</span>';
+  document.querySelector('.hero-sub').innerHTML = 'Serving clients for over 30 years in Al-Ahsa,<br> with an online service covering all regions of the Kingdom.';
   document.querySelector('.btn-primary span').textContent = 'Request Translation Now';
   document.querySelector('.btn-outline span').textContent = 'Our Services';
   const hScroll = document.querySelector('.hero-scroll span'); if(hScroll) hScroll.textContent = 'Discover More';
@@ -1573,7 +1583,7 @@ function applyEn(){
   const ftLogoAr = document.querySelector('.footer-brand .logo-ar');
   if(ftLogoAr) ftLogoAr.textContent = 'Al-Moghlouth Certified Translation Office';
   const ftBtm = document.querySelectorAll('.footer-bottom span');
-  if(ftBtm[0]) ftBtm[0].textContent = '© 2024 Al-Moghlouth Certified Translation · All Rights Reserved';
+  if(ftBtm[0]) ftBtm[0].textContent = '© 2027 Al-Moghlouth Certified Translation · All Rights Reserved';
   if(ftBtm[1]) ftBtm[1].innerHTML   = 'Al-Ahsa · <span class="gold">30+ Years of Excellence</span>';
 
   // ── SERVICES CARDS ──
@@ -1666,8 +1676,8 @@ function applyAr(){
   // hero
   const hs2 = document.querySelector('.hero-eyebrow span'); if(hs2) hs2.textContent = 'مكتب المغلوث للترجمة المعتمدة';
   document.querySelector('.hero-years').textContent = 'عاماً من التميّز في الترجمة';
-  document.querySelector('.hero-title').innerHTML = 'الترجمة المعتمدة بدقة واحترافية<br><span class="gold">من الأحساء إلى كافة أرجاء المملكة</span>';
-  document.querySelector('.hero-sub').innerHTML = 'نقدم خدمات الترجمة المعتمدة لأكثر من 30 عاماً في محافظة الأحساء،<br>مع خدمة أون لاين تُغطي جميع مناطق المملكة العربية السعودية.';
+  document.querySelector('.hero-title').innerHTML = '<span class="hero-line">الترجمة المعتمدة بدقة واحترافية</span><span class="gold hero-line">من الأحساء إلى كافة أرجاء المملكة</span>';
+  document.querySelector('.hero-sub').innerHTML = 'نقدم خدمات الترجمة المعتمدة لأكثر من 30 عاماً في محافظة الأحساء،<br> مع خدمة أون لاين تُغطي جميع مناطق المملكة العربية السعودية.';
   document.querySelector('.btn-primary span').textContent = 'اطلب ترجمتك الآن';
   document.querySelector('.btn-outline span').textContent = 'استعرض خدماتنا';
   const hScroll2 = document.querySelector('.hero-scroll span'); if(hScroll2) hScroll2.textContent = 'اكتشف المزيد';
@@ -1741,7 +1751,7 @@ function applyAr(){
   const ftLogoAr2 = document.querySelector('.footer-brand .logo-ar');
   if(ftLogoAr2) ftLogoAr2.textContent = 'مكتب المغلوث للترجمة المعتمدة';
   const ftBtm = document.querySelectorAll('.footer-bottom span');
-  if(ftBtm[0]) ftBtm[0].textContent = '© 2024 مكتب المغلوث للترجمة المعتمدة · جميع الحقوق محفوظة';
+  if(ftBtm[0]) ftBtm[0].textContent = '© 2027 مكتب المغلوث للترجمة المعتمدة · جميع الحقوق محفوظة';
   if(ftBtm[1]) ftBtm[1].innerHTML   = 'الأحساء · <span class="gold">30+ عاماً من التميّز</span>';
 
   // ── الخدمات ──
