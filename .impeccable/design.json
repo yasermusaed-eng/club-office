@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-31T16:02:00+08:00",
+  "title": "Design System: Al-Moghlouth Certified Translation Office",
+  "extensions": {
+    "colorMeta": {
+      "gold-primary": {
+        "role": "primary",
+        "displayName": "Warm Antique Gold",
+        "canonical": "#a07828",
+        "tonalRamp": ["#2d2008", "#4f3910", "#7a5a18", "#a07828", "#c9a84c", "#dfbe6a", "#f0e0b0", "#faf3dc"]
+      },
+      "gold-light": {
+        "role": "primary",
+        "displayName": "Bright Champagne Gold",
+        "canonical": "#c9a84c",
+        "tonalRamp": ["#382c0e", "#5b4917", "#876c23", "#b29032", "#c9a84c", "#e8c96e", "#f4e1a6", "#fcf5dd"]
+      },
+      "gold-dark": {
+        "role": "primary",
+        "displayName": "Deep Bronze Gold",
+        "canonical": "#7a5a18",
+        "tonalRamp": ["#221805", "#3d2c0b", "#5c4311", "#7a5a18", "#9c7626", "#bc9646", "#dac185", "#f2e7cb"]
+      },
+      "parchment-bg": {
+        "role": "neutral",
+        "displayName": "Parchment Canvas",
+        "canonical": "#f7f3ec",
+        "tonalRamp": ["#1f1b15", "#3c362c", "#5d5446", "#837866", "#aa9e8c", "#cfc6b6", "#ede8df", "#f7f3ec"]
+      },
+      "linen-surface": {
+        "role": "neutral",
+        "displayName": "Alabaster Linen",
+        "canonical": "#ede8df",
+        "tonalRamp": ["#1d1a15", "#393329", "#584f41", "#7d7261", "#a49885", "#c9bfb0", "#e4ddd1", "#ede8df"]
+      },
+      "sand-card": {
+        "role": "neutral",
+        "displayName": "Sand Stone",
+        "canonical": "#e4ddd1",
+        "tonalRamp": ["#1c1914", "#363027", "#534b3e", "#776c5c", "#9d9180", "#c2b7a6", "#dcd4c6", "#e4ddd1"]
+      },
+      "espresso-ink": {
+        "role": "neutral",
+        "displayName": "Espresso Ink",
+        "canonical": "#2c2416",
+        "tonalRamp": ["#15110a", "#2c2416", "#463a25", "#655539", "#877454", "#aa9778", "#cfc1aa", "#efe8dc"]
+      },
+      "taupe-muted": {
+        "role": "neutral",
+        "displayName": "Warm Taupe",
+        "canonical": "#7a6e5e",
+        "tonalRamp": ["#1f1c17", "#3b352d", "#5a5145", "#7a6e5e", "#9a8e7e", "#b9afa0", "#d8d1c7", "#f1ede7"]
+      },
+      "dark-charcoal-bg": {
+        "role": "neutral",
+        "displayName": "Obsidian Charcoal (Dark Mode)",
+        "canonical": "#0e0e0e",
+        "tonalRamp": ["#0e0e0e", "#161616", "#1e1e1e", "#272727", "#444444", "#6e6e6e", "#999999", "#f0ece4"]
+      },
+      "whatsapp-green": {
+        "role": "secondary",
+        "displayName": "WhatsApp Green",
+        "canonical": "#25D366",
+        "tonalRamp": ["#083518", "#0f5c2b", "#178840", "#1ebe5d", "#25D366", "#58df8b", "#96ecB6", "#d8f8e4"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display Numeral (30)",
+        "purpose": "Hero 30-year milestone and preloader counter only."
+      },
+      "headline": {
+        "displayName": "Hero & Section Headlines",
+        "purpose": "Primary h1/h2 display headings in Tajawal 800."
+      },
+      "title": {
+        "displayName": "Card & Step Titles",
+        "purpose": "Service, language, step, and footer column titles."
+      },
+      "body": {
+        "displayName": "Body Copy",
+        "purpose": "Paragraphs, subtitles, and card descriptions."
+      },
+      "label": {
+        "displayName": "Section Tag & Eyebrow",
+        "purpose": "Tracked uppercase badges above section titles."
+      }
+    },
+    "shadows": [
+      {
+        "name": "nav-scrolled",
+        "value": "0 4px 20px rgba(160,120,40,.15)",
+        "purpose": "Floating shadow under sticky navbar when scrolled."
+      },
+      {
+        "name": "drawer",
+        "value": "-10px 0 40px rgba(0,0,0,.1)",
+        "purpose": "Slide-in side navigation drawer shadow."
+      },
+      {
+        "name": "gold-glow-lg",
+        "value": "0 12px 36px rgba(160,120,40,.4)",
+        "purpose": "Hover glow under primary pill CTA buttons."
+      },
+      {
+        "name": "gold-glow-md",
+        "value": "0 8px 24px rgba(160,120,40,.4)",
+        "purpose": "Hover glow under side-drawer CTA and active step circles."
+      },
+      {
+        "name": "whatsapp-fab",
+        "value": "0 4px 16px rgba(37,211,102,.4)",
+        "purpose": "Shadow beneath floating WhatsApp button."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Side menu drawer, hero 30 scale entrance, and mobile hero logo."
+      },
+      {
+        "name": "scroll-reveal",
+        "value": "0.65s ease",
+        "purpose": "IntersectionObserver reveal transitions (.reveal, .reveal-left, .reveal-right, .reveal-scale)."
+      },
+      {
+        "name": "preloader-fill",
+        "value": "1.4s ease forwards",
+        "purpose": "Preloader progress bar animation before #pre fades out."
+      },
+      {
+        "name": "ring-orbit",
+        "value": "35s / 22s / 14s linear infinite",
+        "purpose": "Continuous rotation of the three concentric hero rings."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "640px"
+      },
+      {
+        "name": "desktop",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Pill CTA with bronze-to-gold gradient used for hero primary action and form submission.",
+      "html": "<a href=\"#contact\" class=\"ds-btn-primary\">اطلب ترجمتك الآن</a>",
+      "css": ".ds-btn-primary { display:inline-flex; align-items:center; justify-content:center; gap:10px; background:linear-gradient(135deg, var(--gold-dk, #7a5a18), var(--gold, #a07828)); color:var(--black, #f7f3ec); padding:15px 28px; font-family:'Tajawal',sans-serif; font-size:1rem; font-weight:700; text-decoration:none; border-radius:50px; transition:all .3s; } .ds-btn-primary:hover, .ds-btn-primary:focus-visible { transform:translateY(-2px); box-shadow:0 12px 36px rgba(160,120,40,.4); outline:2px solid var(--gold, #a07828); outline-offset:2px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary pill CTA with gold border and subtle tinted hover.",
+      "html": "<a href=\"#services\" class=\"ds-btn-outline\">استعرض خدماتنا</a>",
+      "css": ".ds-btn-outline { display:inline-flex; align-items:center; justify-content:center; gap:10px; border:1px solid var(--gold, #a07828); color:var(--gold, #a07828); background:transparent; padding:15px 28px; font-family:'Tajawal',sans-serif; font-size:1rem; font-weight:600; text-decoration:none; border-radius:50px; transition:all .3s; } .ds-btn-outline:hover, .ds-btn-outline:focus-visible { background:rgba(160,120,40,.08); transform:translateY(-2px); }"
+    },
+    {
+      "name": "Navbar Control Button",
+      "kind": "button",
+      "refersTo": "ctrl-btn",
+      "description": "Circular 36px header toggle for language (EN/AR) and dark mode.",
+      "html": "<button class=\"ds-ctrl-btn\" aria-label=\"Change language\">EN</button>",
+      "css": ".ds-ctrl-btn { background:transparent; border:1px solid rgba(160,120,40,.4); color:var(--gold, #a07828); width:36px; height:36px; border-radius:50%; font-size:.78rem; font-weight:700; font-family:'Tajawal',sans-serif; cursor:pointer; transition:all .3s; display:inline-flex; align-items:center; justify-content:center; } .ds-ctrl-btn:hover, .ds-ctrl-btn:focus-visible { background:var(--gold, #a07828); color:#fff; border-color:var(--gold, #a07828); }"
+    },
+    {
+      "name": "Credential Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Compact pill badge highlighting trust credentials in the About section.",
+      "html": "<div class=\"ds-chip\">ترجمة معتمدة</div>",
+      "css": ".ds-chip { display:inline-flex; align-items:center; gap:7px; background:rgba(160,120,40,.08); border:1px solid rgba(160,120,40,.25); color:var(--gold-dk, #7a5a18); padding:6px 12px; font-family:'Tajawal',sans-serif; font-size:.82rem; border-radius:50px; }"
+    },
+    {
+      "name": "Info / Language Card",
+      "kind": "card",
+      "refersTo": "card-surface",
+      "description": "Rounded 16px surface card with fine gold hairline and hover lift.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-card-title\">العربية</div><div class=\"ds-card-sub\">Arabic</div></div>",
+      "css": ".ds-card { background:var(--dark2, #e4ddd1); color:var(--white, #2c2416); border:1px solid rgba(160,120,40,.14); padding:22px 18px; text-align:center; border-radius:16px; transition:all .3s; font-family:'Tajawal',sans-serif; } .ds-card:hover { border-color:var(--gold, #a07828); background:rgba(160,120,40,.05); transform:translateY(-4px); } .ds-card-title { font-size:.95rem; font-weight:600; margin-bottom:4px; } .ds-card-sub { font-size:.75rem; color:var(--muted, #7a6e5e); }"
+    },
+    {
+      "name": "Pill Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Contact form input styled as a sand-toned pill with gold focus ring.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"الاسم الكامل\" />",
+      "css": ".ds-input { background:var(--dark2, #e4ddd1); border:1px solid rgba(160,120,40,.18); color:var(--white, #2c2416); padding:13px 18px; font-family:'Tajawal',sans-serif; font-size:.95rem; outline:none; border-radius:50px; transition:border-color .3s; width:100%; } .ds-input:focus { border-color:var(--gold, #a07828); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Heritage Gold Ledger",
+    "overview": "This system expresses 30 years of certified legal, medical, academic, and official translation authority in Al-Ahsa, Saudi Arabia. The default light experience pairs warm parchment and linen neutrals (`#f7f3ec` and `#ede8df`) with deep espresso ink (`#2c2416`) and antique metallic gold (`#a07828` / `#c9a84c`), accented by high-contrast serif numerals (`Playfair Display`) for heritage milestones (\"30\") and clean geometric Arabic/Latin UI typography (`Tajawal`).\n\nA full dark theme (`body.dark`) shifts the parchment canvas to deep obsidian (`#0e0e0e`) and onyx (`#161616`) with warm bone text (`#f0ece4`) and brighter champagne gold (`#c9a84c` / `#e8c96e`). Bilingual switching (`body.en`) mirrors directional borders, text alignment, and `dir=\"rtl\"` / `dir=\"ltr\"` across Arabic and English.",
+    "keyCharacteristics": [
+      "Warm cream-and-gold editorial palette with an inverted obsidian-and-champagne dark mode",
+      "Dual-script pairing: `Tajawal` for Arabic/English UI and body copy, `Playfair Display` strictly for display numerals and monogram accents",
+      "Mobile-first single-page layout scaling cleanly at `640px` and `1024px`",
+      "Pill-shaped CTAs and inputs (`50px` radius), circular icon controls (`50%`), and gently rounded content cards (`12px`–`20px`)",
+      "Fine `1px` translucent gold borders (`rgba(160, 120, 40, 0.12–0.40)`) paired with soft gold hover glows"
+    ],
+    "rules": [
+      {
+        "name": "The Brand Preservation Rule",
+        "body": "Existing colors, fonts, logo artwork, and branding are immutable. The sole permitted color override is replacing hard-to-read dark gold text in dark mode with crisp white (`#ffffff` / `var(--white)`) for legibility.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do preserve all existing colors, fonts (`Tajawal` and `Playfair Display`), logo artwork, and branding verbatim.",
+      "Do switch hard-to-read dark gold text (`--gold-dk` / low-contrast gold text) to white in dark mode (`body.dark`) when legibility requires it.",
+      "Do ensure every layout, spacing, or functional update works across mobile (`390px`) and desktop (`1024px+`), Arabic (`dir=\"rtl\"`) and English (`dir=\"ltr\"`), and light and dark modes.",
+      "Do keep `1px` gold borders and pill/rounded radius consistency (`50px` buttons/inputs, `16px` cards, `50%` circles)."
+    ],
+    "donts": [
+      "Don't introduce unrequested colors, fonts, gradients, new sections, redesigns, or rewritten copy.",
+      "Don't hardcode light-mode text or placeholder alphas (such as `rgba(44, 36, 22, ...)`) without corresponding `body.dark` overrides when touching dark-mode readability.",
+      "Don't alter logo artwork (`logo.png`, `logo2.png`, or embedded logo images)."
+    ]
+  }
+}
