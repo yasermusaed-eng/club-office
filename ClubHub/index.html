@@ -7,6 +7,24 @@
   <meta name="description" content="مكتب المغلوث للترجمة المعتمدة - نقدم خدمات الترجمة المعتمدة في الأحساء وكافة مناطق المملكة عبر خدمة أون لاين بدقة واحترافية عالية" />
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script>
+    (function(){
+      try {
+        var lang = localStorage.getItem('lang');
+        if (lang === 'en') {
+          document.documentElement.lang = 'en';
+          document.documentElement.dir = 'ltr';
+          document.documentElement.classList.add('en');
+        } else {
+          document.documentElement.lang = 'ar';
+          document.documentElement.dir = 'rtl';
+        }
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
 
     /* ══════════════════════════════
@@ -27,7 +45,7 @@
       --muted:      #7a6e5e;
     }
 
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
 
     body {
       font-family: 'Tajawal', sans-serif;
@@ -81,7 +99,7 @@
        NAVBAR — Mobile First
     ══════════════════════════════ */
     nav {
-      position:fixed; top:0; left:0; right:0; z-index:1000;
+      position:fixed; top:0; inset-inline:0; z-index:1000;
       padding:14px 0; transition:all .4s ease;
     }
     nav.scrolled {
@@ -122,16 +140,17 @@
 
     /* SIDE MENU */
     .side-menu {
-      position:fixed; top:0; right:-320px; width:300px; height:100vh;
-      background:var(--black); border-left:1px solid rgba(160,120,40,.2);
+      position:fixed; top:0; inset-inline-start:-320px; width:300px; height:100vh;
+      background:var(--black); border-inline-end:1px solid rgba(160,120,40,.2);
       z-index:2000; padding:70px 28px 36px;
       display:flex; flex-direction:column;
-      transition:right .4s cubic-bezier(.16,1,.3,1);
+      transition:inset-inline-start .4s cubic-bezier(.16,1,.3,1);
       box-shadow:-10px 0 40px rgba(0,0,0,.1);
     }
-    .side-menu.open { right:0; }
+    [dir="ltr"] .side-menu { box-shadow:10px 0 40px rgba(0,0,0,.1); }
+    .side-menu.open { inset-inline-start:0; }
     .side-close {
-      position:absolute; top:18px; left:18px;
+      position:absolute; top:18px; inset-inline-end:18px;
       width:36px; height:36px; background:rgba(160,120,40,.1);
       border:1px solid rgba(160,120,40,.3); border-radius:50%;
       color:var(--gold); font-size:1rem; cursor:pointer;
@@ -142,9 +161,9 @@
     .side-menu ul a {
       display:block; padding:13px 14px; color:var(--white);
       text-decoration:none; font-size:1.05rem; font-weight:600;
-      border-radius:12px; transition:all .3s; border-right:3px solid transparent;
+      border-radius:12px; transition:all .3s; border-inline-start:3px solid transparent;
     }
-    .side-menu ul a:hover { background:rgba(160,120,40,.08); color:var(--gold); border-right-color:var(--gold); }
+    .side-menu ul a:hover { background:rgba(160,120,40,.08); color:var(--gold); border-inline-start-color:var(--gold); }
     .side-cta {
       display:block; text-align:center;
       background:linear-gradient(135deg,var(--gold-dk),var(--gold));
@@ -162,7 +181,7 @@
 
     /* WhatsApp floating btn */
     .wa-btn {
-      position:fixed; bottom:32px; left:80px;
+      position:fixed; bottom:32px; inset-inline-end:80px;
       width:50px; height:50px; background:#25D366; color:#fff;
       border-radius:50%; display:flex; align-items:center; justify-content:center;
       font-size:1.4rem; text-decoration:none; z-index:999;
@@ -172,7 +191,7 @@
 
     /* Back to top */
     #btt {
-      position:fixed; bottom:32px; left:24px;
+      position:fixed; bottom:32px; inset-inline-end:24px;
       width:44px; height:44px; background:var(--gold); color:var(--black);
       display:flex; align-items:center; justify-content:center;
       cursor:pointer; z-index:999; border:none; font-size:.9rem;
@@ -214,7 +233,7 @@
     }
     .hero-inner {
       position:relative; z-index:2;
-      text-align:right; padding:36px 20px 60px; width:100%;
+      text-align:start; padding:36px 20px 60px; width:100%;
     }
     /* hero logo (mobile only) */
     .hero-logo-wrap { margin-bottom:20px; }
@@ -287,7 +306,7 @@
       border-radius:0;
     }
     .stat::after {
-      content:''; position:absolute; bottom:0; left:0; right:0; height:2px;
+      content:''; position:absolute; bottom:0; inset-inline:0; height:2px;
       background:linear-gradient(90deg,transparent,var(--gold),transparent);
       transform:scaleX(0); transition:transform .4s;
     }
@@ -319,7 +338,7 @@
     .about-box i { font-size:3.5rem; color:rgba(160,120,40,.35); }
     .about-box-title { font-size:1rem; font-weight:600; color:var(--gold); letter-spacing:2px; text-transform:uppercase; }
     .about-badge {
-      position:absolute; bottom:-18px; right:-18px;
+      position:absolute; bottom:-18px; inset-inline-start:-18px;
       width:90px; height:90px;
       background:linear-gradient(135deg,var(--gold-dk),var(--gold));
       display:flex; flex-direction:column; align-items:center; justify-content:center;
@@ -337,9 +356,9 @@
     .about-points { display:flex; flex-direction:column; gap:10px; margin-top:20px; }
     .about-point {
       display:flex; align-items:flex-start; gap:12px;
-      padding:13px 16px; border-right:3px solid transparent; transition:all .3s; border-radius:12px;
+      padding:13px 16px; border-inline-start:3px solid transparent; transition:all .3s; border-radius:12px;
     }
-    .about-point:hover { border-right-color:var(--gold); background:rgba(160,120,40,.04); }
+    .about-point:hover { border-inline-start-color:var(--gold); background:rgba(160,120,40,.04); }
     .about-point-icon {
       width:40px; height:40px; flex-shrink:0;
       background:rgba(160,120,40,.1); border:1px solid rgba(160,120,40,.28);
@@ -363,7 +382,7 @@
     }
     .svc::before {
       content:attr(data-n);
-      position:absolute; top:-14px; left:16px;
+      position:absolute; top:-14px; inset-inline-end:16px;
       font-size:4.5rem; font-family:'Playfair Display',serif; font-weight:900;
       color:rgba(160,120,40,.05); line-height:1; pointer-events:none; transition:color .3s;
     }
@@ -416,9 +435,9 @@
     .why-list { display:flex; flex-direction:column; gap:12px; }
     .why-item {
       display:flex; align-items:flex-start; gap:12px;
-      padding:14px 16px; border-right:3px solid transparent; transition:all .3s; border-radius:12px;
+      padding:14px 16px; border-inline-start:3px solid transparent; transition:all .3s; border-radius:12px;
     }
-    .why-item:hover { border-right-color:var(--gold); background:rgba(160,120,40,.04); }
+    .why-item:hover { border-inline-start-color:var(--gold); background:rgba(160,120,40,.04); }
     .why-item i { color:var(--gold); font-size:1rem; margin-top:2px; flex-shrink:0; }
     .why-item strong { display:block; font-size:.92rem; margin-bottom:3px; }
     .why-item span   { font-size:.84rem; color:var(--muted); line-height:1.55; }
@@ -440,7 +459,7 @@
     }
     .step:hover .step-circle { background:var(--gold); color:var(--black); box-shadow:0 0 24px rgba(160,120,40,.4); }
     .step-num {
-      position:absolute; top:-7px; right:-7px;
+      position:absolute; top:-7px; inset-inline-start:-7px;
       width:22px; height:22px; border-radius:50%;
       background:var(--gold); color:var(--black);
       font-size:.68rem; font-weight:800;
@@ -461,7 +480,7 @@
     }
     .test-card:hover { border-color:rgba(160,120,40,.4); transform:translateY(-4px); }
     .test-card::before {
-      content:'\201C'; position:absolute; top:14px; left:18px;
+      content:'\201C'; position:absolute; top:14px; inset-inline-end:18px;
       font-size:3.8rem; line-height:1;
       color:rgba(160,120,40,.13); font-family:'Playfair Display',serif;
     }
@@ -516,14 +535,16 @@
     .contact-form { display:flex; flex-direction:column; gap:12px; }
     .form-row { display:grid; grid-template-columns:1fr; gap:12px; }
     .fg { display:flex; flex-direction:column; gap:6px; }
-    .fg label { font-size:.8rem; color:var(--muted); }
+    .fg label { font-size:.8rem; color:var(--muted); text-align:start; }
     .fg input, .fg textarea, .fg select {
       background:var(--dark2); border:1px solid rgba(160,120,40,.18);
       color:var(--white); padding:13px 18px;
       font-family:'Tajawal',sans-serif; font-size:.95rem;
-      outline:none; resize:none; text-align:right;
+      outline:none; resize:none; text-align:start;
       transition:border-color .3s; border-radius:50px;
     }
+    .bidi-ltr { direction:ltr; unicode-bidi:isolate; display:inline-block; }
+    [dir="rtl"] #f-phone { text-align:right; }
     .fg textarea { border-radius:16px; }
     .fg input:focus, .fg textarea:focus, .fg select:focus { border-color:var(--gold); }
     .fg input::placeholder, .fg textarea::placeholder { color:rgba(44,36,22,.35); }
@@ -563,25 +584,19 @@
     /* ══════════════════════════════
        DARK MODE
     ══════════════════════════════ */
-    body.dark {
+    :root.dark, body.dark {
       --black: #0e0e0e; --dark: #161616; --dark2: #1e1e1e; --dark3: #272727;
       --white: #f0ece4; --muted: #999999;
       --gold: #c9a84c; --gold-lt: #e8c96e; --gold-dk: #8b6914;
     }
-    body.dark nav.scrolled { background:rgba(14,14,14,.96) !important; }
+    :root.dark nav.scrolled, body.dark nav.scrolled { background:rgba(14,14,14,.96) !important; }
 
     /* ══════════════════════════════
        ENGLISH / LTR MODE
     ══════════════════════════════ */
-    body.en { direction:ltr; }
-    body.en .fg input, body.en .fg textarea, body.en .fg select { text-align:left; }
-    body.en .fg label { text-align:left; }
-    body.en .about-point { border-right:none; border-left:3px solid transparent; }
-    body.en .about-point:hover { border-left-color:var(--gold); }
-    body.en .why-item  { border-right:none; border-left:3px solid transparent; }
-    body.en .why-item:hover { border-left-color:var(--gold); }
-    body.en .side-menu ul a { border-right:none; border-left:3px solid transparent; }
-    body.en .side-menu ul a:hover { border-left-color:var(--gold); }
+    [dir="ltr"] .btn-outline i.fa-arrow-left { transform:scaleX(-1); }
+    [dir="ltr"] .reveal-left  { transform:translateX(44px); }
+    [dir="ltr"] .reveal-right { transform:translateX(-44px); }
 
     /* ══════════════════════════════
        SCROLL ANIMATIONS
@@ -607,7 +622,7 @@
       .form-row { grid-template-columns:1fr 1fr; }
       .sec-title { font-size:2.1rem; }
       .footer-grid { grid-template-columns:1fr 1fr; }
-      .footer-bottom { flex-direction:row; justify-content:space-between; text-align:right; }
+      .footer-bottom { flex-direction:row; justify-content:space-between; text-align:start; }
     }
 
     /* ══════════════════════════════
@@ -635,7 +650,7 @@
       #testimonials, #contact { padding:110px 0; }
       .about-grid { grid-template-columns:1fr 1fr; gap:72px; }
       .about-visual { max-width:100%; margin:0; }
-      .about-badge { width:110px; height:110px; bottom:-20px; right:-20px; }
+      .about-badge { width:110px; height:110px; bottom:-20px; inset-inline-start:-20px; }
       .about-badge .n { font-size:2.2rem; }
       .services-grid { grid-template-columns:repeat(3,1fr); }
       .lang-grid { grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); }
@@ -643,7 +658,7 @@
       .steps { grid-template-columns:repeat(4,1fr); gap:0; }
       .steps::before {
         display:block; content:''; position:absolute;
-        top:35px; right:12.5%; left:12.5%;
+        top:35px; inset-inline:12.5%;
         height:1px; background:linear-gradient(90deg,transparent,var(--gold),var(--gold),transparent);
       }
       .step-circle { width:88px; height:88px; font-size:1.5rem; }
@@ -1092,28 +1107,28 @@
             <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
             <div>
               <div class="info-label">الموقع</div>
-              <div class="info-val"><a href="https://maps.app.goo.gl/UYDT4ony8BQcW5g46" target="_blank"/a>محافظة الأحساء، المملكة العربية السعودية</a></div>
+              <div class="info-val"><a href="https://maps.app.goo.gl/UYDT4ony8BQcW5g46" target="_blank" rel="noopener">محافظة الأحساء، المملكة العربية السعودية</a></div>
             </div>
           </div>
           <div class="info-item">
             <div class="info-icon"><i class="fa-brands fa-whatsapp"></i></div>
             <div>
               <div class="info-label">واتساب / هاتف</div>
-              <div class="info-val"><a href="https://wa.me/966540699355" target="_blank">+966 540699355</a></div>
+              <div class="info-val"><a href="https://wa.me/966540699355" target="_blank" rel="noopener" dir="ltr" class="bidi-ltr">+966 540699355</a></div>
             </div>
           </div>
           <div class="info-item">
             <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
             <div>
               <div class="info-label">البريد الإلكتروني</div>
-              <div class="info-val"><a href="mailto:hmhmh2002200620082018@gmail.com">hmhmh2002200620082018@gmail.com</a></div>
+              <div class="info-val"><a href="mailto:hmhmh2002200620082018@gmail.com" dir="ltr" class="bidi-ltr">hmhmh2002200620082018@gmail.com</a></div>
             </div>
           </div>
           <div class="info-item">
             <div class="info-icon"><i class="fa-solid fa-clock"></i></div>
             <div>
               <div class="info-label">أوقات العمل</div>
-              <div class="info-val">على مدار الساعة 24/7</div>
+              <div class="info-val">على مدار الساعة <span dir="ltr" class="bidi-ltr">24/7</span></div>
             </div>
           </div>
         </div>
@@ -1131,7 +1146,7 @@
           </div>
         <div class="fg">
           <label id="lbl-phone">رقم الجوال</label>
-          <input id="f-phone" type="tel" placeholder="+966 5X XXX XXXX" />
+          <input id="f-phone" type="tel" dir="ltr" placeholder="+966 5X XXX XXXX" />
         </div>
         </div>
         <div class="fg">
@@ -1272,6 +1287,9 @@ document.querySelectorAll('.side-menu a').forEach(a => a.addEventListener('click
 
 /* ── COUNTERS ── */
 let done=false;
+function formatCounterVal(n){
+  return n.toLocaleString(document.documentElement.lang === 'en' ? 'en-US' : 'ar');
+}
 new IntersectionObserver(e=>{
   if(e[0].isIntersecting&&!done){
     done=true;
@@ -1279,9 +1297,9 @@ new IntersectionObserver(e=>{
       const t=+el.dataset.target,dur=2000,s=performance.now();
       (function step(n){
         const el2=el,prog=Math.min((n-s)/dur,1),ease=1-Math.pow(1-prog,3);
-        el2.textContent=Math.floor(ease*t).toLocaleString('ar');
+        el2.textContent=formatCounterVal(Math.floor(ease*t));
         if(prog<1)requestAnimationFrame(step);
-        else el2.textContent=t.toLocaleString('ar');
+        else el2.textContent=formatCounterVal(t);
       })(s);
     });
   }
@@ -1339,11 +1357,13 @@ const savedTheme = localStorage.getItem('theme');
 if(savedTheme === 'dark') applyDark();
 
 function applyDark(){
+  document.documentElement.classList.add('dark');
   document.body.classList.add('dark');
   darkBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
   darkBtn.title = 'Light Mode';
 }
 function applyLight(){
+  document.documentElement.classList.remove('dark');
   document.body.classList.remove('dark');
   darkBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
   darkBtn.title = 'Dark Mode';
@@ -1364,9 +1384,16 @@ if(savedLang === 'en') applyEn();
 function applyEn(){
   document.documentElement.lang = 'en';
   document.documentElement.dir  = 'ltr';
+  document.documentElement.classList.add('en');
   document.body.classList.add('en');
   langBtn.textContent = 'AR';
   langBtn.title = 'العربية';
+  langBtn.setAttribute('aria-label','Change language');
+  darkBtn.setAttribute('aria-label','Toggle dark mode');
+  document.getElementById('ham')?.setAttribute('aria-label','Menu');
+  document.getElementById('sideClose')?.setAttribute('aria-label','Close menu');
+  document.getElementById('btt')?.setAttribute('aria-label','Back to top');
+  document.querySelector('.wa-btn')?.setAttribute('aria-label','WhatsApp');
 
   // side menu links
   const nlMap = ['About Us','Services','Languages','How We Work','Clients','Contact Us'];
@@ -1381,15 +1408,23 @@ function applyEn(){
   document.querySelector('.hero-sub').innerHTML = 'Serving clients for over 30 years in Al-Ahsa,<br>with an online service covering all regions of the Kingdom.';
   document.querySelector('.btn-primary span').textContent = 'Request Translation Now';
   document.querySelector('.btn-outline span').textContent = 'Our Services';
+  const hScroll = document.querySelector('.hero-scroll span'); if(hScroll) hScroll.textContent = 'Discover More';
 
   // stats
   const statLbls = document.querySelectorAll('.stat-lbl');
   const sEn = ['Years of Experience','Languages','Documents Translated','Client Satisfaction'];
   statLbls.forEach((el,i)=>{ if(sEn[i]) el.textContent = sEn[i]; });
+  if(done){ document.querySelectorAll('.counter').forEach(el=>{ el.textContent = formatCounterVal(+el.dataset.target); }); }
 
   // sections tags & titles
   document.querySelector('#about .tag').textContent = 'About Us';
   document.querySelector('#about .sec-title').innerHTML = 'Three Decades of<br><span class="gold">Excellence</span>';
+  const badgeT = document.querySelector('.about-badge .t'); if(badgeT) badgeT.textContent = 'Years';
+  const chipEn = ['Certified Translation','Online Service','Al-Ahsa','Nationwide Coverage'];
+  document.querySelectorAll('.about-chips .chip').forEach((ch,i)=>{
+    const icon = ch.querySelector('i');
+    if(chipEn[i] && icon){ ch.textContent = ''; ch.appendChild(icon); ch.appendChild(document.createTextNode(chipEn[i])); }
+  });
   document.querySelector('#services .tag').textContent = 'Our Services';
   document.querySelector('#services .sec-title').innerHTML = 'Everything You Need in<br><span class="gold">Certified Translation</span>';
   document.querySelector('#services .sec-sub').textContent = 'A full range of certified translation services for individuals, companies, and government entities.';
@@ -1400,6 +1435,7 @@ function applyEn(){
   document.querySelector('#why .sec-sub').textContent = 'Three decades of continuous work have established us as a trusted partner for individuals and businesses.';
   document.querySelector('#how .tag').textContent = 'How We Work';
   document.querySelector('#how .sec-title').innerHTML = 'Four Simple Steps<br><span class="gold">To Get Your Translation</span>';
+  const howSub = document.querySelector('#how .sec-sub'); if(howSub) howSub.textContent = 'We make the translation process smooth and fast, whether you visit us or contact us online.';
   document.querySelector('#testimonials .tag').textContent = 'Testimonials';
   document.querySelector('#testimonials .sec-title').innerHTML = 'What Our<br><span class="gold">Clients Say</span>';
   document.querySelector('#contact .tag').textContent = 'Contact Us';
@@ -1410,9 +1446,10 @@ function applyEn(){
   const infoLabels = document.querySelectorAll('.info-label');
   const infoVals   = document.querySelectorAll('.info-val');
   const ilEn = ['Location','WhatsApp / Phone','Email','Working Hours'];
-  const ivEn = ['Al-Ahsa, Saudi Arabia', 'Contact Us', 'info@almoghlouth.com', 'Sun – Thu · 8 AM – 5 PM'];
   infoLabels.forEach((el,i)=>{ if(ilEn[i]) el.textContent = ilEn[i]; });
-  infoVals.forEach((el,i)=>{ if(i===0) el.textContent = ivEn[0]; if(i===2) el.textContent = ivEn[2]; if(i===3) el.textContent = ivEn[3]; });
+  const locA = infoVals[0]?.querySelector('a');
+  if(locA) locA.textContent = 'Al-Ahsa, Saudi Arabia';
+  if(infoVals[3]) infoVals[3].innerHTML = 'Around the clock <span dir="ltr" class="bidi-ltr">24/7</span>';
 
   // form labels
   document.getElementById('lbl-name').textContent  = 'Full Name';
@@ -1439,6 +1476,8 @@ function applyEn(){
   document.querySelector('.submit-btn span').textContent = 'Send via WhatsApp';
 
   // footer
+  const ftLogoAr = document.querySelector('.footer-brand .logo-ar');
+  if(ftLogoAr) ftLogoAr.textContent = 'Al-Moghlouth Certified Translation Office';
   const ftBtm = document.querySelectorAll('.footer-bottom span');
   if(ftBtm[0]) ftBtm[0].textContent = '© 2024 Al-Moghlouth Certified Translation · All Rights Reserved';
   if(ftBtm[1]) ftBtm[1].innerHTML   = 'Al-Ahsa · <span class="gold">30+ Years of Excellence</span>';
@@ -1483,9 +1522,11 @@ function applyEn(){
   const ttT=['"I used the online translation service for my university certificate — excellent experience. Fast, accurate, and accepted by the government authority without any remarks."',
     '"I worked with Al-Moghlouth to translate our company\'s legal contracts and the result was highly professional. They truly understand legal terminology precision."',
     '"I sent my medical reports from outside Al-Ahsa online and received the certified translation within two days. Fast, convenient and saves the hassle of traveling."'];
+  const ttA=['M.A','S.H','N.M'];
   const ttN=['Mohammed Al-Omari','Saad Al-Hussein','Noura Al-Mutairi'];
   const ttR=['Al-Ahsa','Businessman, Riyadh','Riyadh'];
   document.querySelectorAll('.test-text').forEach((el,i)=>{ if(ttT[i]) el.textContent=ttT[i]; });
+  document.querySelectorAll('.test-ava').forEach((el,i)=>{ if(ttA[i]) el.textContent=ttA[i]; });
   document.querySelectorAll('.test-name').forEach((el,i)=>{ if(ttN[i]) el.textContent=ttN[i]; });
   document.querySelectorAll('.test-role').forEach((el,i)=>{ if(ttR[i]) el.textContent=ttR[i]; });
 
@@ -1512,9 +1553,16 @@ function applyEn(){
 function applyAr(){
   document.documentElement.lang = 'ar';
   document.documentElement.dir  = 'rtl';
+  document.documentElement.classList.remove('en');
   document.body.classList.remove('en');
   langBtn.textContent = 'EN';
   langBtn.title = 'English';
+  langBtn.setAttribute('aria-label','تغيير اللغة');
+  darkBtn.setAttribute('aria-label','الوضع الليلي');
+  document.getElementById('ham')?.setAttribute('aria-label','القائمة');
+  document.getElementById('sideClose')?.setAttribute('aria-label','إغلاق القائمة');
+  document.getElementById('btt')?.setAttribute('aria-label','للأعلى');
+  document.querySelector('.wa-btn')?.setAttribute('aria-label','واتساب');
 
   // side menu links
   const nlMap = ['من نحن','خدماتنا','اللغات','كيف نعمل','العملاء','تواصل معنا'];
@@ -1529,15 +1577,23 @@ function applyAr(){
   document.querySelector('.hero-sub').innerHTML = 'نقدم خدمات الترجمة المعتمدة لأكثر من 30 عاماً في محافظة الأحساء،<br>مع خدمة أون لاين تُغطي جميع مناطق المملكة العربية السعودية.';
   document.querySelector('.btn-primary span').textContent = 'اطلب ترجمتك الآن';
   document.querySelector('.btn-outline span').textContent = 'استعرض خدماتنا';
+  const hScroll2 = document.querySelector('.hero-scroll span'); if(hScroll2) hScroll2.textContent = 'اكتشف المزيد';
 
   // stats
   const statLbls = document.querySelectorAll('.stat-lbl');
-  const sAr = ['عاماً من الخبرة','لغتان (عربي وإنجليزي)','وثيقة مُترجمة','رضا العملاء'];
+  const sAr = ['عاماً من الخبرة','لغات (عربي وإنجليزي)','وثيقة مُترجمة','رضا العملاء'];
   statLbls.forEach((el,i)=>{ if(sAr[i]) el.textContent = sAr[i]; });
+  if(done){ document.querySelectorAll('.counter').forEach(el=>{ el.textContent = formatCounterVal(+el.dataset.target); }); }
 
   // sections
   document.querySelector('#about .tag').textContent = 'من نحن';
   document.querySelector('#about .sec-title').innerHTML = 'رحلة ثلاثة عقود<br><span class="gold">من التميّز</span>';
+  const badgeT2 = document.querySelector('.about-badge .t'); if(badgeT2) badgeT2.textContent = 'عاماً';
+  const chipAr = ['ترجمة معتمدة','خدمة أون لاين','الأحساء','تغطية وطنية'];
+  document.querySelectorAll('.about-chips .chip').forEach((ch,i)=>{
+    const icon = ch.querySelector('i');
+    if(chipAr[i] && icon){ ch.textContent = ''; ch.appendChild(icon); ch.appendChild(document.createTextNode(chipAr[i])); }
+  });
   document.querySelector('#services .tag').textContent = 'خدماتنا';
   document.querySelector('#services .sec-title').innerHTML = 'كل ما تحتاجه من<br><span class="gold">ترجمة معتمدة</span>';
   document.querySelector('#services .sec-sub').textContent = 'نقدم طيفاً شاملاً من خدمات الترجمة المعتمدة للأفراد والشركات والجهات الحكومية.';
@@ -1548,6 +1604,7 @@ function applyAr(){
   document.querySelector('#why .sec-sub').textContent = 'ثلاثة عقود من العمل المتواصل رسّخت مكانتنا شريكاً موثوقاً للأفراد والشركات.';
   document.querySelector('#how .tag').textContent = 'كيف نعمل';
   document.querySelector('#how .sec-title').innerHTML = 'أربع خطوات بسيطة<br><span class="gold">للحصول على ترجمتك</span>';
+  const howSub2 = document.querySelector('#how .sec-sub'); if(howSub2) howSub2.textContent = 'نجعل عملية الترجمة سلسة وسريعة سواء حضرت إلينا أو تواصلت معنا أون لاين.';
   document.querySelector('#testimonials .tag').textContent = 'شهادات العملاء';
   document.querySelector('#testimonials .sec-title').innerHTML = 'ماذا يقول<br><span class="gold">عملاؤنا</span>';
   document.querySelector('#contact .tag').textContent = 'تواصل معنا';
@@ -1559,9 +1616,9 @@ function applyAr(){
   const ilAr = ['الموقع','واتساب / هاتف','البريد الإلكتروني','أوقات العمل'];
   infoLabels.forEach((el,i)=>{ if(ilAr[i]) el.textContent = ilAr[i]; });
   const infoVals = document.querySelectorAll('.info-val');
-  if(infoVals[0]) infoVals[0].textContent = 'محافظة الأحساء، المملكة العربية السعودية';
-  if(infoVals[2]) infoVals[2].textContent = 'info@almoghlouth.com';
-  if(infoVals[3]) infoVals[3].textContent = 'الأحد – الخميس · 8 صباحاً – 5 مساءً';
+  const locA2 = infoVals[0]?.querySelector('a');
+  if(locA2) locA2.textContent = 'محافظة الأحساء، المملكة العربية السعودية';
+  if(infoVals[3]) infoVals[3].innerHTML = 'على مدار الساعة <span dir="ltr" class="bidi-ltr">24/7</span>';
 
   // form labels
   document.getElementById('lbl-name').textContent  = 'الاسم الكامل';
@@ -1588,6 +1645,8 @@ function applyAr(){
   document.querySelector('.submit-btn span').textContent = 'إرسال عبر واتساب';
 
   // footer
+  const ftLogoAr2 = document.querySelector('.footer-brand .logo-ar');
+  if(ftLogoAr2) ftLogoAr2.textContent = 'مكتب المغلوث للترجمة المعتمدة';
   const ftBtm = document.querySelectorAll('.footer-bottom span');
   if(ftBtm[0]) ftBtm[0].textContent = '© 2024 مكتب المغلوث للترجمة المعتمدة · جميع الحقوق محفوظة';
   if(ftBtm[1]) ftBtm[1].innerHTML   = 'الأحساء · <span class="gold">30+ عاماً من التميّز</span>';
@@ -1623,9 +1682,11 @@ function applyAr(){
 
   // ── الشهادات ──
   const ttT=['"استخدمت خدمة الترجمة أون لاين لترجمة شهادتي الجامعية وكانت التجربة ممتازة. سرعة في التنفيذ ودقة عالية، والترجمة قُبلت في الجهة الحكومية دون أي ملاحظات."','"تعاملت مع مكتب المغلوث لترجمة عقود شركتنا القانونية وكانت النتيجة احترافية جداً. يعرفون معنى الدقة في المصطلحات القانونية ولن أبحث عن مكتب آخر."','"أرسلت تقاريري الطبية من خارج الأحساء عبر الأون لاين واستلمت الترجمة المعتمدة خلال يومين. خدمة سريعة ومريحة تُغني عن عناء السفر. شكراً جزيلاً."'];
+  const ttA=['م.ع','س.ح','ن.م'];
   const ttN=['محمد العمري','سعد الحسين','نورة المطيري'];
   const ttR=['الأحساء','رجل أعمال، الرياض','الرياض'];
   document.querySelectorAll('.test-text').forEach((el,i)=>{ if(ttT[i]) el.textContent=ttT[i]; });
+  document.querySelectorAll('.test-ava').forEach((el,i)=>{ if(ttA[i]) el.textContent=ttA[i]; });
   document.querySelectorAll('.test-name').forEach((el,i)=>{ if(ttN[i]) el.textContent=ttN[i]; });
   document.querySelectorAll('.test-role').forEach((el,i)=>{ if(ttR[i]) el.textContent=ttR[i]; });
 
